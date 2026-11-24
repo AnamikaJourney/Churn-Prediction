@@ -1,0 +1,716 @@
+{% extends 'predictor/base.html' %}
+
+{% block content %}
+
+<style>
+/* ===========================
+   EXPLAINABILITY DASHBOARD
+=========================== */
+
+.ex-page {
+    padding: 10px 0 35px;
+}
+
+.ex-header {
+    margin-bottom: 22px;
+}
+
+.ex-header h2 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ex-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* Independent grid layouts */
+.ex-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.ex-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.ex-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.025);
+    min-width: 0;
+}
+
+.ex-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ex-card-subtitle {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Main chart */
+.ex-main-chart {
+    height: 400px;
+    position: relative;
+}
+
+/* Smaller comparison charts */
+.ex-small-chart {
+    height: 320px;
+    position: relative;
+}
+
+/* KPI cards */
+.ex-kpi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 115px;
+}
+
+.ex-kpi-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ex-kpi-number {
+    font-size: 32px;
+    font-weight: 750;
+    margin-top: 5px;
+    line-height: 1.2;
+}
+
+.ex-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.ex-blue {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.ex-red {
+    background: #fff0f1;
+    color: #dc3545;
+}
+
+.ex-green {
+    background: #eaf7ef;
+    color: #198754;
+}
+
+/* Highlight cards */
+.ex-highlight {
+    min-height: 165px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ex-highlight-red {
+    background: #fff8f8;
+    border-color: #f3dddd;
+}
+
+.ex-highlight-green {
+    background: #f6fbf7;
+    border-color: #dcefe2;
+}
+
+.ex-highlight-heading {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #64748b;
+}
+
+.ex-highlight-feature {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 12px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.ex-highlight-number {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ex-note {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .ex-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ex-grid-2,
+    .ex-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .ex-main-chart {
+        height: 350px;
+    }
+
+    .ex-small-chart {
+        height: 300px;
+    }
+
+    .ex-card {
+        padding: 16px;
+    }
+}
+</style>
+
+
+<div class="container ex-page">
+
+    <!-- HEADER -->
+    <div class="ex-header">
+        <h2>Model Explainability</h2>
+        <p>Visual insights into the factors influencing customer churn.</p>
+    </div>
+
+
+    <!-- MAIN FEATURE CHART -->
+    <div class="ex-card" style="margin-bottom:20px;">
+
+        <div style="display:flex; justify-content:space-between;
+                    align-items:center; flex-wrap:wrap; gap:10px;
+                    margin-bottom:18px;">
+
+            <div>
+                <div class="ex-card-title">Feature Impact</div>
+                <div class="ex-card-subtitle">
+                    Top 10 influential model features
+                </div>
+            </div>
+
+            <div style="display:flex; gap:14px; font-size:13px;">
+                <span style="color:#dc3545;">● Higher churn</span>
+                <span style="color:#198754;">● Lower churn</span>
+            </div>
+
+        </div>
+
+        <div class="ex-main-chart">
+            <canvas id="featureChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- TWO CHARTS SIDE BY SIDE -->
+    <div class="ex-grid-2">
+
+
+        <!-- CHURN DRIVERS -->
+        <div class="ex-card">
+
+            <div style="margin-bottom:15px;">
+                <div class="ex-card-title" style="color:#dc3545;">
+                    ↑ Churn Drivers
+                </div>
+
+                <div class="ex-card-subtitle">
+                    Factors associated with increased churn
+                </div>
+            </div>
+
+            <div class="ex-small-chart">
+                <canvas id="driverChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <!-- RETENTION -->
+        <div class="ex-card">
+
+            <div style="margin-bottom:15px;">
+                <div class="ex-card-title" style="color:#198754;">
+                    ↓ Retention Factors
+                </div>
+
+                <div class="ex-card-subtitle">
+                    Factors associated with reduced churn
+                </div>
+            </div>
+
+            <div class="ex-small-chart">
+                <canvas id="retentionChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- KPI CARDS IN ONE ROW -->
+    <div class="ex-grid-3">
+
+
+        <!-- TOTAL FEATURES -->
+        <div class="ex-card ex-kpi">
+
+            <div>
+                <div class="ex-kpi-label">Features Analysed</div>
+
+                <div class="ex-kpi-number">
+                    {{ features|length }}
+                </div>
+
+                <div class="ex-card-subtitle">
+                    Model variables
+                </div>
+            </div>
+
+            <div class="ex-kpi-icon ex-blue">
+                ⚙
+            </div>
+
+        </div>
+
+
+        <!-- CHURN -->
+        <div class="ex-card ex-kpi">
+
+            <div>
+                <div class="ex-kpi-label">Churn Drivers</div>
+
+                <div class="ex-kpi-number" style="color:#dc3545;">
+                    {{ positive_features|length }}
+                </div>
+
+                <div class="ex-card-subtitle">
+                    Positive coefficients
+                </div>
+            </div>
+
+            <div class="ex-kpi-icon ex-red">
+                ↑
+            </div>
+
+        </div>
+
+
+        <!-- RETENTION -->
+        <div class="ex-card ex-kpi">
+
+            <div>
+                <div class="ex-kpi-label">Retention Factors</div>
+
+                <div class="ex-kpi-number" style="color:#198754;">
+                    {{ negative_features|length }}
+                </div>
+
+                <div class="ex-card-subtitle">
+                    Negative coefficients
+                </div>
+            </div>
+
+            <div class="ex-kpi-icon ex-green">
+                ↓
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STRONGEST FACTORS SIDE BY SIDE -->
+    <div class="ex-grid-2">
+
+
+        <!-- STRONGEST DRIVER -->
+        <div class="ex-card ex-highlight ex-highlight-red">
+
+            <div>
+
+                <div class="ex-highlight-heading">
+                    <span style="color:#dc3545;">↑</span>
+                    &nbsp; STRONGEST CHURN DRIVER
+                </div>
+
+                {% for feature in positive_features %}
+
+                    {% if forloop.first %}
+
+                        <div class="ex-highlight-feature">
+                            {{ feature.feature }}
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <div class="ex-highlight-feature">
+                        No data available
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% for feature in positive_features %}
+
+                {% if forloop.first %}
+
+                    <div class="ex-highlight-number" style="color:#dc3545;">
+                        Relative impact: {{ feature.percentage|floatformat:1 }}%
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- STRONGEST RETENTION -->
+        <div class="ex-card ex-highlight ex-highlight-green">
+
+            <div>
+
+                <div class="ex-highlight-heading">
+                    <span style="color:#198754;">↓</span>
+                    &nbsp; STRONGEST RETENTION FACTOR
+                </div>
+
+                {% for feature in negative_features %}
+
+                    {% if forloop.first %}
+
+                        <div class="ex-highlight-feature">
+                            {{ feature.feature }}
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <div class="ex-highlight-feature">
+                        No data available
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% for feature in negative_features %}
+
+                {% if forloop.first %}
+
+                    <div class="ex-highlight-number" style="color:#198754;">
+                        Relative impact: {{ feature.percentage|floatformat:1 }}%
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTE -->
+    <div class="ex-note">
+        ⓘ Feature associations reflect the model's learned patterns and do not necessarily indicate causation.
+    </div>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// ===========================
+// DATA
+// ===========================
+
+const featureLabels = {{ chart_labels|safe }};
+const featureValues = {{ chart_values|safe }};
+
+
+const driverLabels = [
+    {% for feature in positive_features|slice:":8" %}
+        "{{ feature.feature|escapejs }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+
+const driverValues = [
+    {% for feature in positive_features|slice:":8" %}
+        {{ feature.percentage }}{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+
+
+const retentionLabels = [
+    {% for feature in negative_features|slice:":8" %}
+        "{{ feature.feature|escapejs }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+
+const retentionValues = [
+    {% for feature in negative_features|slice:":8" %}
+        {{ feature.percentage }}{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+
+
+// ===========================
+// COMMON OPTIONS
+// ===========================
+
+function comparisonOptions() {
+
+    return {
+
+        indexAxis: 'y',
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+
+                callbacks: {
+
+                    label: function(context) {
+                        return 'Impact: ' +
+                            Number(context.raw).toFixed(1) + '%';
+                    }
+
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+
+                beginAtZero: true,
+
+                max: 100,
+
+                ticks: {
+                    callback: function(value) {
+                        return value + '%';
+                    }
+                },
+
+                grid: {
+                    color: 'rgba(148,163,184,0.12)'
+                }
+
+            },
+
+            y: {
+
+                grid: {
+                    display: false
+                }
+
+            }
+
+        }
+
+    };
+
+}
+
+
+// ===========================
+// CHURN DRIVER CHART
+// ===========================
+
+new Chart(document.getElementById('driverChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: driverLabels,
+
+        datasets: [{
+
+            data: driverValues,
+
+            backgroundColor: '#e76a78',
+
+            borderRadius: 5,
+
+            barThickness: 17
+
+        }]
+
+    },
+
+    options: comparisonOptions()
+
+});
+
+
+// ===========================
+// RETENTION CHART
+// ===========================
+
+new Chart(document.getElementById('retentionChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: retentionLabels,
+
+        datasets: [{
+
+            data: retentionValues,
+
+            backgroundColor: '#52a77d',
+
+            borderRadius: 5,
+
+            barThickness: 17
+
+        }]
+
+    },
+
+    options: comparisonOptions()
+
+});
+
+
+// ===========================
+// MAIN FEATURE CHART
+// ===========================
+
+new Chart(document.getElementById('featureChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: featureLabels,
+
+        datasets: [{
+
+            data: featureValues,
+
+            backgroundColor: featureValues.map(value =>
+                value >= 0 ? '#e76a78' : '#52a77d'
+            ),
+
+            borderRadius: 5,
+
+            barThickness: 23
+
+        }]
+
+    },
+
+    options: {
+
+        indexAxis: 'y',
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+
+                callbacks: {
+
+                    label: function(context) {
+                        return 'Coefficient: ' +
+                            context.raw.toFixed(4);
+                    }
+
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+
+                title: {
+                    display: true,
+                    text: 'Coefficient'
+                },
+
+                grid: {
+                    color: 'rgba(148,163,184,0.12)'
+                }
+
+            },
+
+            y: {
+
+                grid: {
+                    display: false
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

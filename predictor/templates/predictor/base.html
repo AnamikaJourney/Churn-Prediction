@@ -1,0 +1,61 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ChurnPredict{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="site-wrapper">
+
+        <!-- Navigation -->
+        <nav class="site-navbar">
+
+            <a href="{% url 'home' %}" class="site-brand">
+                <span class="brand-icon">C</span>
+                <span>ChurnPredict</span>
+            </a>
+
+           <div class="nav-links">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'analytics' %}">Analytics</a>
+    <a href="{% url 'predict' %}">Predict Churn</a>
+    <a href="{% url 'explainability' %}">Explainability</a>
+</div>
+
+            <a href="{% url 'predict' %}" class="nav-cta">
+                Get Started
+                <span>→</span>
+            </a>
+
+        </nav>
+
+        <!-- Page Content -->
+        <main class="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div>
+                <strong>ChurnPredict</strong>
+             
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>

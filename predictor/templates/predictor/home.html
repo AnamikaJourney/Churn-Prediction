@@ -1,0 +1,261 @@
+
+{% extends 'predictor/base.html' %}
+{% load static %}
+
+{% block title %}ChurnPredict | Customer Intelligence{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="landing-hero">
+
+    <div class="hero-left">
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Machine Learning Powered
+        </div>
+
+        <h1>
+            Understand customer churn.
+            <span>Predict what comes next.</span>
+        </h1>
+
+        <p class="hero-description">
+            Identify customers who may leave your telecom service
+            using machine learning. Turn customer data into
+            actionable insights.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{% url 'predict' %}" class="hero-primary">
+                Start Predicting
+                <span>→</span>
+            </a>
+
+            <a href="#how-it-works" class="hero-secondary">
+                Explore how it works
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+            <span>✓</span>
+            19 customer attributes
+            <span class="trust-divider">·</span>
+            6 ML algorithms evaluated
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Illustration -->
+    <div class="hero-right">
+
+        <div class="preview-dashboard">
+
+            <div class="preview-header">
+                <div>
+                    <p class="preview-eyebrow">CUSTOMER ANALYTICS</p>
+                    <h3>Prediction Overview</h3>
+                </div>
+
+                <div class="preview-live">
+                    <span></span>
+                    Model Ready
+                </div>
+            </div>
+
+
+            <div class="preview-highlight">
+
+                <div class="highlight-top">
+                   <span>ROC-AUC (Test Set)</span>
+                    <span class="highlight-icon">↗</span>
+                </div>
+
+                <div class="highlight-value">83.2%</div>
+
+                <p>Model discrimination performance</p>
+
+                <div class="highlight-bar">
+                    <div></div>
+                </div>
+
+            </div>
+
+
+            <div class="preview-metrics">
+
+                <div class="preview-metric">
+                    <div class="metric-icon blue">◎</div>
+                    <div>
+                        <span>Customers analyzed</span>
+                        <strong>7,043</strong>
+                    </div>
+                </div>
+
+                <div class="preview-metric">
+                    <div class="metric-icon purple">⌘</div>
+                    <div>
+                        <span>Features</span>
+                        <strong>19</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="preview-bottom">
+
+                <div class="preview-bottom-label">
+                    <span>Model performance</span>
+                    <span>Test set</span>
+                </div>
+
+                <div class="performance-row">
+                    <span>F1 Score</span>
+                    <strong>61.05%</strong>
+                </div>
+
+                <div class="performance-row">
+                    <span>Recall</span>
+                    <strong>71.66%</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="floating-note">
+            <span class="floating-note-icon">✓</span>
+            <div>
+                <strong>Prediction ready</strong>
+                <small>Model successfully loaded</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Statistics -->
+<section class="stats-section">
+
+    <div class="stat-item">
+        <strong>7,043</strong>
+        <span>Customer Records</span>
+    </div>
+
+    <div class="stat-item">
+        <strong>19</strong>
+        <span>Input Features</span>
+    </div>
+
+    <div class="stat-item">
+        <strong>6</strong>
+        <span>Algorithms Evaluated</span>
+    </div>
+
+    <div class="stat-item">
+        <strong>5-Fold</strong>
+        <span>Cross Validation</span>
+    </div>
+
+</section>
+
+
+<!-- How it works -->
+<section class="workflow-section" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span class="section-eyebrow">SIMPLE WORKFLOW</span>
+
+        <h2>From customer data to prediction</h2>
+
+        <p>
+            Three simple steps to estimate customer churn risk.
+        </p>
+
+    </div>
+
+
+    <div class="workflow-grid">
+
+        <div class="workflow-card">
+
+            <div class="workflow-card-top">
+                <span class="workflow-number">01</span>
+                <span class="workflow-icon">⌑</span>
+            </div>
+
+            <h3>Enter Customer Details</h3>
+
+            <p>
+                Provide customer information, subscribed services,
+                tenure, contract and billing details.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-card">
+
+            <div class="workflow-card-top">
+                <span class="workflow-number">02</span>
+                <span class="workflow-icon">⌘</span>
+            </div>
+
+            <h3>Analyze with ML</h3>
+
+            <p>
+                The trained machine learning pipeline processes
+                the input and estimates churn probability.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-card">
+
+            <div class="workflow-card-top">
+                <span class="workflow-number">03</span>
+                <span class="workflow-icon">↗</span>
+            </div>
+
+            <h3>Explore the Result</h3>
+
+            <p>
+                View the predicted churn status, probability
+                and a summary of the customer's information.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="landing-cta">
+
+    <div>
+        <h2>Ready to analyze a customer?</h2>
+
+        <p>
+            Use the trained model to generate a churn prediction.
+        </p>
+    </div>
+
+    <a href="{% url 'predict' %}" class="cta-button">
+        Try Prediction
+        <span>→</span>
+    </a>
+
+</section>
+
+{% endblock %}

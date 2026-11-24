@@ -1,0 +1,195 @@
+
+{% extends 'predictor/base.html' %}
+
+{% block title %}Model Dashboard | ChurnPredict{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="dashboard-heading">
+        <div>
+            <span class="dashboard-eyebrow">Machine Learning Analytics</span>
+            <h1>Model Performance Dashboard</h1>
+            <p>Evaluation results of the trained customer churn prediction models.</p>
+        </div>
+
+        <a href="{% url 'predict' %}" class="dashboard-predict-btn">
+            Run Prediction →
+        </a>
+    </div>
+
+    <!-- Main metrics -->
+    <div class="metric-cards">
+
+        <div class="metric-card">
+            <span class="metric-label">Test Accuracy</span>
+            <h2>{{ test_accuracy }}%</h2>
+            <span class="metric-description">Correct predictions</span>
+        </div>
+
+        <div class="metric-card">
+            <span class="metric-label">Precision</span>
+            <h2>{{ test_precision }}%</h2>
+            <span class="metric-description">Predicted churners that churn</span>
+        </div>
+
+        <div class="metric-card">
+            <span class="metric-label">Recall</span>
+            <h2>{{ test_recall }}%</h2>
+            <span class="metric-description">Actual churners identified</span>
+        </div>
+
+        <div class="metric-card">
+            <span class="metric-label">F1 Score</span>
+            <h2>{{ test_f1 }}%</h2>
+            <span class="metric-description">Precision and recall balance</span>
+        </div>
+
+        <div class="metric-card">
+            <span class="metric-label">ROC-AUC</span>
+            <h2>{{ test_auc }}%</h2>
+            <span class="metric-description">Model discrimination ability</span>
+        </div>
+
+    </div>
+
+    <!-- Model comparison -->
+    <div class="dashboard-panel comparison-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Model Comparison</h2>
+                <p>Performance across 5-fold cross-validation</p>
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table class="model-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                        <th>ROC-AUC</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for model in model_results %}
+                    <tr {% if model.name == "Logistic Regression" %}class="best-model-row"{% endif %}>
+                        <td>
+                            <strong>{{ model.name }}</strong>
+                            {% if model.name == "Logistic Regression" %}
+                                <span class="best-model-tag">Selected</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ model.accuracy }}%</td>
+                        <td>{{ model.precision }}%</td>
+                        <td>{{ model.recall }}%</td>
+                        <td><strong>{{ model.f1 }}%</strong></td>
+                        <td>{{ model.auc }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="table-note">
+            Logistic Regression was selected based on its cross-validation F1 score
+            and ROC-AUC performance.
+        </p>
+
+    </div>
+
+    <!-- Confusion Matrix -->
+    <div class="dashboard-panel confusion-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Confusion Matrix</h2>
+                <p>Final Logistic Regression model — test dataset</p>
+            </div>
+        </div>
+
+        <div class="confusion-wrapper">
+
+            <div class="matrix-axis-label">Actual Class</div>
+
+            <div class="confusion-matrix">
+                <div class="matrix-corner"></div>
+                <div class="matrix-heading">Predicted: No</div>
+                <div class="matrix-heading">Predicted: Yes</div>
+
+                <div class="matrix-row-label">Actual: No</div>
+                <div class="matrix-cell true-negative">
+                    <strong>{{ tn }}</strong>
+                    <span>True Negative</span>
+                </div>
+                <div class="matrix-cell false-positive">
+                    <strong>{{ fp }}</strong>
+                    <span>False Positive</span>
+                </div>
+
+                <div class="matrix-row-label">Actual: Yes</div>
+                <div class="matrix-cell false-negative">
+                    <strong>{{ fn }}</strong>
+                    <span>False Negative</span>
+                </div>
+                <div class="matrix-cell true-positive">
+                    <strong>{{ tp }}</strong>
+                    <span>True Positive</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="matrix-legend">
+            <span><i class="legend-correct"></i> Correct prediction</span>
+            <span><i class="legend-error"></i> Incorrect prediction</span>
+        </div>
+
+    </div>
+
+    <!-- Model information -->
+    <div class="dashboard-panel model-info-panel">
+        <h2>Final Model Configuration</h2>
+
+        <div class="model-info-grid">
+            <div>
+                <span>Algorithm</span>
+                <strong>Logistic Regression</strong>
+            </div>
+
+            <div>
+                <span>Optimized Threshold</span>
+                <strong>{{ threshold }}</strong>
+            </div>
+
+            <div>
+                <span>Validation Strategy</span>
+                <strong>5-Fold Stratified CV</strong>
+            </div>
+
+            <div>
+                <span>Oversampling</span>
+                <strong>SMOTENC</strong>
+            </div>
+
+            <div>
+                <span>Test Set Size</span>
+                <strong>1,409 records</strong>
+            </div>
+
+            <div>
+                <span>Input Features</span>
+                <strong>19 Features</strong>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

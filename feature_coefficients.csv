@@ -1,0 +1,47 @@
+Feature,Coefficient,Direction
+Contract — Month-to-month,0.789,Increases churn tendency
+TotalCharges,0.4621,Increases churn tendency
+PaymentMethod — Electronic check,0.4547,Increases churn tendency
+OnlineSecurity — No,0.3508,Increases churn tendency
+Dependents — No,0.3077,Increases churn tendency
+InternetService — Fiber optic,0.3016,Increases churn tendency
+TechSupport — No,0.2774,Increases churn tendency
+PaperlessBilling — Yes,0.2402,Increases churn tendency
+MonthlyCharges,0.135,Increases churn tendency
+OnlineBackup — No,0.1304,Increases churn tendency
+StreamingMovies — Yes,0.1287,Increases churn tendency
+PhoneService — No,0.1099,Increases churn tendency
+MultipleLines — No phone service,0.1099,Increases churn tendency
+SeniorCitizen — 0,0.0969,Increases churn tendency
+StreamingTV — Yes,0.0711,Increases churn tendency
+MultipleLines — Yes,0.0647,Increases churn tendency
+DeviceProtection — No,0.0581,Increases churn tendency
+Partner — Yes,0.0319,Increases churn tendency
+gender — Male,0.0089,Increases churn tendency
+PaymentMethod — Mailed check,0.0084,Increases churn tendency
+Contract — One year,0.0042,Increases churn tendency
+gender — Female,-0.0136,Decreases churn tendency
+StreamingMovies — No internet service,-0.0299,Decreases churn tendency
+InternetService — No,-0.0299,Decreases churn tendency
+DeviceProtection — No internet service,-0.0299,Decreases churn tendency
+StreamingTV — No internet service,-0.0299,Decreases churn tendency
+OnlineBackup — No internet service,-0.0299,Decreases churn tendency
+OnlineSecurity — No internet service,-0.0299,Decreases churn tendency
+TechSupport — No internet service,-0.0299,Decreases churn tendency
+DeviceProtection — Yes,-0.033,Decreases churn tendency
+Partner — No,-0.0367,Decreases churn tendency
+StreamingTV — No,-0.046,Decreases churn tendency
+SeniorCitizen — 1,-0.1016,Decreases churn tendency
+StreamingMovies — No,-0.1036,Decreases churn tendency
+OnlineBackup — Yes,-0.1053,Decreases churn tendency
+PhoneService — Yes,-0.1147,Decreases churn tendency
+MultipleLines — No,-0.1794,Decreases churn tendency
+PaymentMethod — Bank transfer (automatic),-0.1911,Decreases churn tendency
+PaperlessBilling — No,-0.2449,Decreases churn tendency
+TechSupport — Yes,-0.2523,Decreases churn tendency
+InternetService — DSL,-0.2765,Decreases churn tendency
+PaymentMethod — Credit card (automatic),-0.2768,Decreases churn tendency
+Dependents — Yes,-0.3125,Decreases churn tendency
+OnlineSecurity — Yes,-0.3256,Decreases churn tendency
+Contract — Two year,-0.798,Decreases churn tendency
+tenure,-0.9972,Decreases churn tendency
