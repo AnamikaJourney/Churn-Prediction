@@ -53,33 +53,32 @@ Keep responses concise.
             },
 
             json={
-                "model": "baidu/ernie-5.5-flash-preview:free",
+    "model": "baidu/ernie-5.5-flash-preview:free",
 
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are a telecom retention advisor. "
-                            "Return valid JSON only."
-                        ),
-                    },
-                    {
-                        "role": "user",
-                        "content": prompt,
-                    },
-                ],
+    "messages": [
+        {
+            "role": "system",
+            "content": (
+                "You are a telecom retention advisor. "
+                "Analyze the supplied customer data directly. "
+                "Do not provide lengthy reasoning. "
+                "Return only a valid JSON object."
+            ),
+        },
+        {
+            "role": "user",
+            "content": prompt,
+        },
+    ],
 
-                "response_format": {
-                    "type": "json_object"
-                },
+    "response_format": {
+        "type": "json_object"
+    },
 
-                "max_tokens": 700,
-                "temperature": 0.3,
-            },
-
-            timeout=60,
+    "max_tokens": 1500,
+    "temperature": 0.3,
+},
         )
-
         response.raise_for_status()
 
         result = response.json()
